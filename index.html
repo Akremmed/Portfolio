@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Akrem Med | Professional Video Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #FF6584;
+            --dark-color: #1A1A2E;
+            --light-color: #F5F5F7;
+            --gray-color: #8A8A9E;
+            --accent-color: #36D1DC;
+            --gradient-primary: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+            --gradient-secondary: linear-gradient(135deg, #FF6584 0%, #FFD166 100%);
+            
+            /* Spacing variables for responsive design */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-xxl: 4rem;
+            
+            /* Typography scales for mobile and desktop */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+        }
+        
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Typography Responsive */
+        h1 { font-size: var(--text-4xl); }
+        h2 { font-size: var(--text-3xl); }
+        h3 { font-size: var(--text-2xl); }
+        h4 { font-size: var(--text-xl); }
+        
+        @media (min-width: 768px) {
+            :root {
+                --text-xs: 0.75rem;
+                --text-sm: 0.875rem;
+                --text-base: 1rem;
+                --text-lg: 1.125rem;
+                --text-xl: 1.25rem;
+                --text-2xl: 1.5rem;
+                --text-3xl: 1.875rem;
+                --text-4xl: 2.25rem;
+                --text-5xl: 3rem;
+            }
+            
+            h1 { font-size: var(--text-5xl); }
+        }
+        
+        @media (min-width: 1024px) {
+            :root {
+                --text-3xl: 2rem;
+                --text-4xl: 2.5rem;
+                --text-5xl: 3.5rem;
+            }
+        }
+        
+        /* Container System */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 var(--space-lg);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 var(--space-xl);
+            }
+        }
+        
+        /* Header & Navigation - Mobile First */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: var(--space-xs) 0;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: var(--text-xl);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            z-index: 1001;
+        }
+        
+        .logo i {
+            font-size: var(--text-2xl);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: var(--text-2xl);
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: var(--space-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu-btn.active {
+            transform: rotate(90deg);
+        }
+        
+        /* Navigation Links */
+        .nav-links {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-xl);
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            padding: var(--space-xl);
+        }
+        
+        .nav-links.active {
+            transform: translateX(0);
+        }
+        
+        .nav-links li {
+            list-style: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links.active li {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-links li:nth-child(1) { transition-delay: 0.1s; }
+        .nav-links li:nth-child(2) { transition-delay: 0.2s; }
+        .nav-links li:nth-child(3) { transition-delay: 0.3s; }
+        .nav-links li:nth-child(4) { transition-delay: 0.4s; }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            padding: var(--space-sm) var(--space-lg);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+        
+        /* Theme Controls */
+        .theme-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            z-index: 1001;
+        }
+        
+        .language-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: var(--text-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+            min-width: 60px;
+            justify-content: center;
+        }
+        
+        .color-picker-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: var(--text-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+        }
+        
+        /* Hero Section - Mobile First */
+        .hero {
+            padding: calc(100px + var(--space-xl)) 0 var(--space-xl);
+            background: linear-gradient(135deg, 
+                rgba(108, 99, 255, 0.08) 0%, 
+                rgba(54, 209, 220, 0.08) 50%, 
+                rgba(255, 101, 132, 0.05) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            margin-bottom: var(--space-lg);
+            line-height: 1.2;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--dark-color) 30%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero h1 .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-subtitle {
+            font-size: var(--text-lg);
+            color: var(--gray-color);
+            margin-bottom: var(--space-xl);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        /* Personal Card - Responsive */
+        .personal-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .personal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            text-align: center;
+        }
+        
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-3xl);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.3);
+            border: 4px solid white;
+            flex-shrink: 0;
+        }
+        
+        .profile-info {
+            width: 100%;
+        }
+        
+        .profile-name {
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .profile-title {
+            font-size: var(--text-lg);
+            color: var(--gray-color);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+        
+        .profile-description {
+            font-size: var(--text-base);
+            line-height: 1.7;
+            color: var(--dark-color);
+            margin-bottom: var(--space-lg);
+        }
+        
+        /* Stats Grid - Responsive */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+        
+        .stat-item {
+            background: rgba(108, 99, 255, 0.05);
+            padding: var(--space-md);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(108, 99, 255, 0.1);
+        }
+        
+        .stat-value {
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: var(--space-xs);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: var(--text-xs);
+            color: var(--gray-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Expertise Tags - Responsive */
+        .expertise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin: var(--space-lg) 0;
+            justify-content: center;
+        }
+        
+        .expertise-tag {
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: var(--text-sm);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+        }
+        
+        /* Hero Buttons - Responsive */
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+            width: 100%;
+        }
+        
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--space-md) var(--space-lg);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: var(--text-base);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.3);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(108, 99, 255, 0.4);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .cta-button.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: var(--space-xl) 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-xl);
+            font-weight: 800;
+            position: relative;
+            padding-bottom: var(--space-md);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+        
+        /* About Section - Responsive */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+        
+        .about-text h3 {
+            margin-bottom: var(--space-lg);
+            font-weight: 700;
+        }
+        
+        .about-text p {
+            margin-bottom: var(--space-lg);
+            color: var(--gray-color);
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.08), rgba(54, 209, 220, 0.08));
+            padding: var(--space-lg);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+            margin: var(--space-lg) 0;
+            position: relative;
+        }
+        
+        .about-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            aspect-ratio: 16/9;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Work Section - UPDATED for Language Filter */
+        .work {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 247, 0.95));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .work::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 101, 132, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .work-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xl);
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: var(--space-sm) var(--space-lg);
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: var(--text-sm);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+        }
+        
+        @media (min-width: 640px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .video-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .video-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: white;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .video-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 177.77%; /* 9:16 Aspect Ratio for Shorts */
+            background-color: #000;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .video-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-preview:hover {
+            opacity: 0.9;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+        
+        .play-button:hover {
+            background: var(--gradient-primary);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .play-button i {
+            color: white;
+            font-size: var(--text-2xl);
+            margin-left: 5px;
+        }
+        
+        .language-badge {
+            position: absolute;
+            top: var(--space-md);
+            right: var(--space-md);
+            background: var(--gradient-secondary);
+            color: white;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 20px;
+            font-size: var(--text-xs);
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .video-info {
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .video-info h4 {
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            font-size: var(--text-lg);
+            line-height: 1.3;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-top: var(--space-sm);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-date {
+            font-size: var(--text-xs);
+            color: var(--gray-color);
+        }
+        
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: var(--text-xs);
+            transition: all 0.3s ease;
+        }
+        
+        .video-link:hover {
+            color: var(--secondary-color);
+            transform: translateX(3px);
+        }
+        
+        /* YouTube Embed Container */
+        .youtube-embed-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: var(--space-md);
+        }
+        
+        .youtube-embed-container.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .youtube-embed-container iframe {
+            width: 100%;
+            height: 70vh;
+            max-width: 1200px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .youtube-embed-container iframe {
+                height: 50vh;
+            }
+        }
+        
+        /* Contact Section - Responsive */
+        .contact {
+            text-align: center;
+        }
+        
+        .contact-form {
+            width: 100%;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            backdrop-filter: blur(20px);
+            padding: var(--space-lg);
+            border-radius: 20px;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-form {
+                max-width: 600px;
+                padding: var(--space-xl);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-lg);
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            color: var(--dark-color);
+            font-size: var(--text-base);
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: var(--space-md);
+            border: 2px solid rgba(108, 99, 255, 0.2);
+            border-radius: 12px;
+            font-size: var(--text-base);
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark-color);
+            resize: vertical;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.15);
+        }
+        
+        .submit-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: 50px;
+            font-size: var(--text-base);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 12px 32px rgba(108, 99, 255, 0.3);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        @media (min-width: 640px) {
+            .contact-info {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--gray-color);
+            padding: var(--space-md);
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+        
+        /* Footer - Responsive */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #2a2a3e);
+            color: white;
+            padding: var(--space-xl) 0 var(--space-lg);
+            text-align: center;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            align-items: center;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: var(--text-lg);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .copyright {
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+        
+        /* Success Message Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: var(--space-md);
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+        
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .close-fullscreen, .close-success-btn {
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: var(--text-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2001;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .success-message {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+            backdrop-filter: blur(30px);
+            padding: var(--space-xl);
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+        
+        .success-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            color: white;
+            font-size: var(--text-3xl);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.3);
+        }
+        
+        .success-message h3 {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-md);
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .success-message p {
+            font-size: var(--text-base);
+            color: var(--gray-color);
+            margin-bottom: var(--space-lg);
+            line-height: 1.6;
+        }
+        
+        /* Color Palette - Responsive */
+        .color-palette {
+            position: fixed;
+            right: var(--space-md);
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: var(--space-md);
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            gap: var(--space-sm);
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .color-palette.show {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+        
+        .color-option {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-option.active {
+            border-color: var(--dark-color);
+            transform: scale(1.1);
+        }
+        
+        /* Language Indicator */
+        .language-indicator {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 25px;
+            font-weight: 700;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: none;
+            animation: slideUp 0.3s ease;
+            font-size: var(--text-sm);
+        }
+        
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .play-button {
+                background: var(--gradient-primary);
+            }
+            
+            .filter-btn, .cta-button, .submit-btn {
+                min-height: 44px;
+            }
+            
+            .expertise-tag, .language-badge {
+                min-height: 32px;
+                display: inline-flex;
+                align-items: center;
+            }
+        }
+        
+        /* Focus Styles for Accessibility */
+        :focus {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+        
+        :focus:not(:focus-visible) {
+            outline: none;
+        }
+        
+        /* Utility Classes */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        
+        .mt-1 { margin-top: var(--space-xs); }
+        .mt-2 { margin-top: var(--space-sm); }
+        .mt-3 { margin-top: var(--space-md); }
+        .mt-4 { margin-top: var(--space-lg); }
+        .mt-5 { margin-top: var(--space-xl); }
+        
+        .mb-1 { margin-bottom: var(--space-xs); }
+        .mb-2 { margin-bottom: var(--space-sm); }
+        .mb-3 { margin-bottom: var(--space-md); }
+        .mb-4 { margin-bottom: var(--space-lg); }
+        .mb-5 { margin-bottom: var(--space-xl); }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <span class="translatable" data-en="Akrem Med" data-fr="Akrem Med">Akrem Med</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="translatable" data-en="Home" data-fr="Accueil">Home</a></li>
+                    <li><a href="#about" class="translatable" data-en="About" data-fr="À Propos">About</a></li>
+                    <li><a href="#work" class="translatable" data-en="Portfolio" data-fr="Portfolio">Portfolio</a></li>
+                    <li><a href="#contact" class="translatable" data-en="Contact" data-fr="Contact">Contact</a></li>
+                </ul>
+                
+                <div class="theme-controls">
+                    <div class="language-switcher">
+                        <button class="language-btn" id="languageBtn" aria-label="Change language">
+                            <i class="fas fa-language"></i>
+                            <span id="languageText" data-en="FR" data-fr="EN">FR</span>
+                        </button>
+                    </div>
+                    <button class="color-picker-btn" id="colorPickerBtn" aria-label="Color picker">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- YouTube Embed Overlay -->
+    <div class="youtube-embed-container" id="youtubeEmbedContainer">
+        <button class="close-fullscreen" id="closeFullscreen" aria-label="Close video">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-label="Success message">
+        <div class="success-message">
+            <div class="success-icon" aria-hidden="true">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 id="successTitle" class="translatable" data-en="Message Sent Successfully!" data-fr="Message Envoyé avec Succès!">Message Sent Successfully!</h3>
+            <p id="successMessage" class="translatable" data-en="Thank you for your inquiry! I've received your message and will review your project details within 24 hours. Looking forward to creating amazing video content together!" data-fr="Merci pour votre demande! J'ai reçu votre message et examinerai les détails de votre projet dans les 24 heures. J'ai hâte de créer ensemble un contenu vidéo incroyable!">
+                Thank you for your inquiry! I've received your message and will review your project details within 24 hours. Looking forward to creating amazing video content together!
+            </p>
+            <button class="close-success-btn" id="closeSuccessBtn">
+                <i class="fas fa-thumbs-up"></i>
+                <span class="translatable" data-en="Great, Looking Forward!" data-fr="Super, J'ai Hâte!">Great, Looking Forward!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Language Indicator -->
+    <div class="language-indicator" id="languageIndicator" role="status" aria-live="polite">
+        <span id="indicatorText" class="translatable" data-en="Language changed to French" data-fr="Langue changée en Anglais">Language changed to French</span>
+    </div>
+
+    <!-- Color Palette -->
+    <div class="color-palette" id="colorPalette" role="dialog" aria-label="Color theme picker">
+        <div class="color-option" style="background-color: #6C63FF;" data-color="#6C63FF" data-secondary="#FF6584" data-accent="#36D1DC" aria-label="Purple theme"></div>
+        <div class="color-option" style="background-color: #FF6584;" data-color="#FF6584" data-secondary="#6C63FF" data-accent="#FFD166" aria-label="Pink theme"></div>
+        <div class="color-option" style="background-color: #36D1DC;" data-color="#36D1DC" data-secondary="#FF6584" data-accent="#6C63FF" aria-label="Cyan theme"></div>
+        <div class="color-option" style="background-color: #9D4EDD;" data-color="#9D4EDD" data-secondary="#FF9E6D" data-accent="#4CC9F0" aria-label="Purple theme"></div>
+        <div class="color-option" style="background-color: #2A9D8F;" data-color="#2A9D8F" data-secondary="#E9C46A" data-accent="#E76F51" aria-label="Teal theme"></div>
+        <div class="color-option" style="background-color: #E63946;" data-color="#E63946" data-secondary="#F1FAEE" data-accent="#A8DADC" aria-label="Red theme"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    <span class="translatable" data-en="Crafting Visual Stories That" data-fr="Créer des Histoires Visuelles Qui">Crafting Visual Stories That</span><br>
+                    <span class="highlight translatable" data-en="Captivate & Convert" data-fr="Captivent & Convertissent">Captivate & Convert</span>
+                </h1>
+                
+                <p class="hero-subtitle translatable" data-en="5+ Years of Professional Video Editing Excellence | Specialized in Short-Form Content for Maximum Engagement" data-fr="5+ Ans d'Excellence en Montage Vidéo Professionnel | Spécialisé dans le Contenu Court pour un Engagement Maximum">
+                    5+ Years of Professional Video Editing Excellence | Specialized in Short-Form Content for Maximum Engagement
+                </p>
+                
+                <!-- Personal Information Card -->
+                <div class="personal-card">
+                    <div class="profile-header">
+                        <div class="profile-image">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name">Akrem Med</h2>
+                            <p class="profile-title translatable" data-en="Professional Video Editor & Short-Form Specialist" data-fr="Monteur Vidéo Professionnel & Spécialiste du Contenu Court">
+                                Professional Video Editor & Short-Form Specialist
+                            </p>
+                            <p class="profile-description translatable" data-en="With over 5 years of professional experience, I transform raw footage into compelling visual narratives that drive engagement and deliver results. Specializing in TikTok, Instagram Reels, and YouTube Shorts, I create content that not only looks stunning but also performs exceptionally well." data-fr="Avec plus de 5 ans d'expérience professionnelle, je transforme des images brutes en récits visuels captivants qui stimulent l'engagement et offrent des résultats. Spécialisé dans TikTok, Instagram Reels et YouTube Shorts, je crée du contenu qui est non seulement magnifique mais qui performe également exceptionnellement bien.">
+                                With over 5 years of professional experience, I transform raw footage into compelling visual narratives that drive engagement and deliver results. Specializing in TikTok, Instagram Reels, and YouTube Shorts, I create content that not only looks stunning but also performs exceptionally well.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">5+</div>
+                            <div class="stat-label translatable" data-en="Years Experience" data-fr="Ans d'Expérience">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label translatable" data-en="Projects Completed" data-fr="Projets Réalisés">Projects Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label translatable" data-en="Client Satisfaction" data-fr="Satisfaction Client">Client Satisfaction</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label translatable" data-en="Availability" data-fr="Disponibilité">Availability</div>
+                        </div>
+                    </div>
+                    
+                    <div class="expertise-tags">
+                        <div class="expertise-tag translatable" data-en="Video Editing" data-fr="Montage Vidéo">Video Editing</div>
+                        <div class="expertise-tag translatable" data-en="Motion Graphics" data-fr="Graphismes Animés">Motion Graphics</div>
+                        <div class="expertise-tag translatable" data-en="Color Grading" data-fr="Étalonnage des Couleurs">Color Grading</div>
+                        <div class="expertise-tag translatable" data-en="Sound Design" data-fr="Design Sonore">Sound Design</div>
+                        <div class="expertise-tag translatable" data-en="Visual Effects" data-fr="Effets Visuels">Visual Effects</div>
+                        <div class="expertise-tag translatable" data-en="Social Media Strategy" data-fr="Stratégie Médias Sociaux">Social Media Strategy</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#work" class="cta-button">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="translatable" data-en="View My Portfolio" data-fr="Voir Mon Portfolio">View My Portfolio</span>
+                    </a>
+                    <a href="#contact" class="cta-button secondary">
+                        <i class="fas fa-envelope"></i>
+                        <span class="translatable" data-en="Start a Project" data-fr="Démarrer un Projet">Start a Project</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="translatable" data-en="About" data-fr="À">About</span> 
+                <span class="translatable" data-en="Me" data-fr="Propos">Me</span>
+            </h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 class="translatable" data-en="Mastering the Art of Short-Form Video" data-fr="Maîtriser l'Art de la Vidéo Courte">Mastering the Art of Short-Form Video</h3>
+                    <p class="translatable" data-en="In today's fast-paced digital landscape, attention is the most valuable currency. With 5+ years of specialized experience, I've mastered the craft of creating videos that capture attention within the first 3 seconds and hold it until the very end." data-fr="Dans le paysage numérique actuel au rythme effréné, l'attention est la monnaie la plus précieuse. Avec plus de 5 ans d'expérience spécialisée, j'ai maîtrisé l'art de créer des vidéos qui capturent l'attention dans les 3 premières secondes et la maintiennent jusqu'à la toute fin.">
+                        In today's fast-paced digital landscape, attention is the most valuable currency. With 5+ years of specialized experience, I've mastered the craft of creating videos that capture attention within the first 3 seconds and hold it until the very end.
+                    </p>
+                    
+                    <div class="highlight">
+                        <p class="translatable" data-en="<strong>My Philosophy:</strong> Every frame tells a story, every cut builds emotion, and every transition serves a purpose. I don't just edit videos—I craft experiences that resonate with audiences and drive measurable results for brands and creators." data-fr="<strong>Ma Philosophie:</strong> Chaque image raconte une histoire, chaque coupe construit une émotion et chaque transition sert un objectif. Je ne me contente pas de monter des vidéos—je crée des expériences qui résonnent avec les audiences et génèrent des résultats mesurables pour les marques et les créateurs.">
+                            <strong>My Philosophy:</strong> Every frame tells a story, every cut builds emotion, and every transition serves a purpose. I don't just edit videos—I craft experiences that resonate with audiences and drive measurable results for brands and creators.
+                        </p>
+                    </div>
+                    
+                    <p class="translatable" data-en="My expertise spans across all major platforms, understanding the unique algorithms and audience behaviors of TikTok, Instagram Reels, YouTube Shorts, and traditional YouTube content. This platform-specific knowledge ensures your content not only looks amazing but also performs exceptionally well." data-fr="Mon expertise s'étend à toutes les principales plateformes, comprenant les algorithmes uniques et les comportements des audiences de TikTok, Instagram Reels, YouTube Shorts et du contenu YouTube traditionnel. Cette connaissance spécifique à la plateforme garantit que votre contenu non seulement est magnifique mais performe également exceptionnellement bien.">
+                        My expertise spans across all major platforms, understanding the unique algorithms and audience behaviors of TikTok, Instagram Reels, YouTube Shorts, and traditional YouTube content. This platform-specific knowledge ensures your content not only looks amazing but also performs exceptionally well.
+                    </p>
+                    
+                    <p class="translatable" data-en="From initial concept development to final export, I handle every aspect of the video creation process with meticulous attention to detail, ensuring the final product exceeds expectations and achieves your specific goals." data-fr="Du développement du concept initial à l'exportation finale, je gère chaque aspect du processus de création vidéo avec une attention méticuleuse aux détails, garantissant que le produit final dépasse les attentes et atteint vos objectifs spécifiques.">
+                        From initial concept development to final export, I handle every aspect of the video creation process with meticulous attention to detail, ensuring the final product exceeds expectations and achieves your specific goals.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Professional video editing setup with multiple monitors and advanced software" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section - UPDATED with Correct Language Distribution -->
+    <section class="section work" id="work">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="translatable" data-en="Short-Form" data-fr="Contenu">Short-Form</span> 
+                <span class="translatable" data-en="Portfolio" data-fr="Court">Portfolio</span>
+            </h2>
+            
+            <div class="work-filter">
+                <button class="filter-btn active" data-filter="all">
+                    <span class="translatable" data-en="All Languages" data-fr="Toutes les Langues">All Languages</span>
+                </button>
+                <button class="filter-btn" data-filter="english">
+                    <span class="translatable" data-en="English" data-fr="Anglais">English</span>
+                </button>
+                <button class="filter-btn" data-filter="french">
+                    <span class="translatable" data-en="French" data-fr="Français">French</span>
+                </button>
+                <button class="filter-btn" data-filter="arabic">
+                    <span class="translatable" data-en="Arabic" data-fr="Arabe">Arabic</span>
+                </button>
+            </div>
+            
+            <!-- Video Grid with NEW Video Links and Correct Language Categories -->
+            <div class="video-grid" id="videoGrid">
+                <!-- Arabic Videos -->
+                <div class="video-item" data-category="arabic">
+                    <div class="video-container" data-video-id="j8_BWH5JSao">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/j8_BWH5JSao/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">AR</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">July 2025</span>
+                            <a href="https://youtube.com/shorts/j8_BWH5JSao" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item" data-category="arabic">
+                    <div class="video-container" data-video-id="cK3tip9w0O8">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/cK3tip9w0O8/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">AR</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">August 2025</span>
+                            <a href="https://youtube.com/shorts/cK3tip9w0O8" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English Videos -->
+                <div class="video-item" data-category="english">
+                    <div class="video-container" data-video-id="t4pIIBAioN8">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/t4pIIBAioN8/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">EN</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">January 2025</span>
+                            <a href="https://youtube.com/shorts/t4pIIBAioN8" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- French Videos -->
+                <div class="video-item" data-category="french">
+                    <div class="video-container" data-video-id="zkqMB2KAAbc">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/zkqMB2KAAbc/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">FR</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">Juin 2025</span>
+                            <a href="https://youtube.com/shorts/zkqMB2KAAbc" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English Videos -->
+                <div class="video-item" data-category="english">
+                    <div class="video-container" data-video-id="a1K65k8p1Rg">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/a1K65k8p1Rg/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">EN</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">September 2025</span>
+                            <a href="https://youtube.com/shorts/a1K65k8p1Rg" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item" data-category="english">
+                    <div class="video-container" data-video-id="hsbHXyUhYq8">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/hsbHXyUhYq8/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">EN</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">October 2025</span>
+                            <a href="https://youtube.com/shorts/hsbHXyUhYq8" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item" data-category="english">
+                    <div class="video-container" data-video-id="yb1Vm_RE4Wc">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/yb1Vm_RE4Wc/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">EN</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">December 2025</span>
+                            <a href="https://youtube.com/shorts/yb1Vm_RE4Wc" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- French Videos -->
+                <div class="video-item" data-category="french">
+                    <div class="video-container" data-video-id="R4nYco9Q3k0">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/R4nYco9Q3k0/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">FR</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">March 2025</span>
+                            <a href="https://youtube.com/shorts/R4nYco9Q3k0" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item" data-category="english">
+                    <div class="video-container" data-video-id="wO-23jdXi5E">
+                        <div class="video-preview" style="background-image: url('https://img.youtube.com/vi/wO-23jdXi5E/maxresdefault.jpg')"></div>
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="language-badge">EN</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-meta">
+                            <span class="video-date">April 2025</span>
+                            <a href="https://youtube.com/shorts/wO-23jdXi5E" target="_blank" class="video-link">
+                                <span class="translatable" data-en="Watch" data-fr="Voir">Watch</span>
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="translatable" data-en="Let's Create" data-fr="Créons">Let's Create</span> 
+                <span class="translatable" data-en="Together" data-fr="Ensemble">Together</span>
+            </h2>
+            <p class="text-center mb-5 translatable" data-en="Ready to take your video content to the next level? Let's discuss your vision and create something extraordinary that drives results." data-fr="Prêt à faire passer votre contenu vidéo au niveau supérieur ? Discutons de votre vision et créons quelque chose d'extraordinaire qui génère des résultats.">
+                Ready to take your video content to the next level? Let's discuss your vision and create something extraordinary that drives results.
+            </p>
+            
+            <div class="contact-form">
+                <form id="contactForm" action="https://formsubmit.co/akremmed.mohamed@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New Video Editing Project Inquiry">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="#">
+                    <input type="hidden" name="_autoresponse" value="Thank you for contacting Akrem Med! I've received your message and will review your project details within 24 hours. Looking forward to creating amazing video content together!">
+                    
+                    <div class="form-group">
+                        <label for="name" class="translatable" data-en="Full Name" data-fr="Nom Complet">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="translatable" data-en="Email Address" data-fr="Adresse Email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject" class="translatable" data-en="Project Type" data-fr="Type de Projet">Project Type</label>
+                        <input type="text" id="subject" name="subject" placeholder="TikTok series, YouTube video, Instagram Reels campaign, etc." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="translatable" data-en="Project Details & Vision" data-fr="Détails du Projet & Vision">Project Details & Vision</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell me about your project goals, target audience, timeline, and any specific requirements or ideas you have..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn translatable" data-en="Send Project Inquiry" data-fr="Envoyer la Demande">Send Project Inquiry</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>akremmed.mohamed@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="translatable" data-en="Response: 24 Hours" data-fr="Réponse : 24 Heures">Response: 24 Hours</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <span class="translatable" data-en="Worldwide" data-fr="Monde Entier">Worldwide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo" style="color: white;">
+                    <i class="fas fa-film"></i>
+                    <span class="translatable" data-en="Akrem Med" data-fr="Akrem Med">Akrem Med</span>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://youtube.com/@akremmed" target="_blank" class="translatable" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="translatable" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="translatable" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="translatable" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <span class="translatable" data-en="© 2023 Akrem Med. All rights reserved. | Professional Video Editing & Creative Services" data-fr="© 2023 Akrem Med. Tous droits réservés. | Services de Montage Vidéo & Création Professionnels">
+                    © 2023 Akrem Med. All rights reserved. | Professional Video Editing & Creative Services
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language to English
+            let currentLanguage = 'en';
+            
+            // Mobile Menu Functionality
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            const navLinksItems = navLinks.querySelectorAll('a');
+            let isMobileMenuOpen = false;
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                isMobileMenuOpen = !isMobileMenuOpen;
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('active');
+                mobileMenuBtn.setAttribute('aria-expanded', isMobileMenuOpen);
+                
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.className = isMobileMenuOpen ? 'fas fa-times' : 'fas fa-bars';
+                document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+            });
+            
+            navLinksItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (isMobileMenuOpen) {
+                        closeMobileMenu();
+                    }
+                });
+            });
+            
+            function closeMobileMenu() {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.className = 'fas fa-bars';
+                document.body.style.overflow = '';
+                isMobileMenuOpen = false;
+            }
+            
+            // Header scroll effect
+            const header = document.getElementById('mainHeader');
+            let lastScrollTop = 0;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > 50) {
+                    header.classList.add('scrolled');
+                    
+                    if (window.innerWidth < 768) {
+                        if (scrollTop > lastScrollTop && scrollTop > 100) {
+                            header.style.transform = 'translateY(-100%)';
+                        } else {
+                            header.style.transform = 'translateY(0)';
+                        }
+                    }
+                } else {
+                    header.classList.remove('scrolled');
+                    header.style.transform = 'translateY(0)';
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+            
+            // Language Translation Functionality (English/French only)
+            const languageBtn = document.getElementById('languageBtn');
+            const languageText = document.getElementById('languageText');
+            const languageIndicator = document.getElementById('languageIndicator');
+            const indicatorText = document.getElementById('indicatorText');
+            
+            function translateWebsite(targetLanguage) {
+                const translatableElements = document.querySelectorAll('.translatable');
+                
+                translatableElements.forEach(element => {
+                    if (element.hasAttribute(`data-${targetLanguage}`)) {
+                        const translation = element.getAttribute(`data-${targetLanguage}`);
+                        
+                        if (translation.includes('<')) {
+                            element.innerHTML = translation;
+                        } else {
+                            element.textContent = translation;
+                        }
+                    }
+                });
+                
+                // Update language button text
+                languageText.textContent = targetLanguage === 'en' ? 'FR' : 'EN';
+                
+                // Update indicator text
+                indicatorText.textContent = targetLanguage === 'en' 
+                    ? 'Language changed to English' 
+                    : 'Langue changée en Français';
+                
+                // Update page title
+                document.title = targetLanguage === 'en' 
+                    ? 'Akrem Med | Professional Video Editor' 
+                    : 'Akrem Med | Éditeur Vidéo Professionnel';
+                
+                document.documentElement.lang = targetLanguage;
+                
+                // Show language indicator
+                languageIndicator.style.display = 'block';
+                setTimeout(() => {
+                    languageIndicator.style.display = 'none';
+                }, 3000);
+                
+                localStorage.setItem('preferredLanguage', targetLanguage);
+                currentLanguage = targetLanguage;
+            }
+            
+            languageBtn.addEventListener('click', function() {
+                const newLanguage = currentLanguage === 'en' ? 'fr' : 'en';
+                translateWebsite(newLanguage);
+            });
+            
+            const savedLanguage = localStorage.getItem('preferredLanguage');
+            if (savedLanguage && savedLanguage === 'fr') {
+                translateWebsite('fr');
+            } else {
+                languageText.textContent = 'FR';
+            }
+            
+            // YouTube Video Player Functionality
+            const youtubeEmbedContainer = document.getElementById('youtubeEmbedContainer');
+            const closeFullscreenBtn = document.getElementById('closeFullscreen');
+            
+            // Function to open YouTube video
+            function openYouTubeVideo(videoId, isShortForm = false) {
+                // Clear previous iframe
+                youtubeEmbedContainer.innerHTML = '';
+                
+                // Create new iframe with proper parameters
+                const iframe = document.createElement('iframe');
+                
+                // Use shorts embed URL
+                const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${window.location.origin}`;
+                
+                iframe.src = embedUrl;
+                iframe.frameBorder = '0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                iframe.title = 'YouTube video player';
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                
+                // Set iframe attributes for better compatibility
+                iframe.setAttribute('loading', 'eager');
+                iframe.style.width = '100%';
+                iframe.style.height = '70vh';
+                iframe.style.maxWidth = '1200px';
+                iframe.style.border = 'none';
+                iframe.style.borderRadius = '12px';
+                iframe.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.5)';
+                
+                youtubeEmbedContainer.appendChild(iframe);
+                youtubeEmbedContainer.appendChild(closeFullscreenBtn);
+                youtubeEmbedContainer.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Close mobile menu if open
+                closeMobileMenu();
+            }
+            
+            // Add click handlers for video containers
+            document.querySelectorAll('.video-container').forEach(container => {
+                container.addEventListener('click', function() {
+                    const videoId = this.getAttribute('data-video-id');
+                    
+                    if (videoId) {
+                        openYouTubeVideo(videoId, true);
+                    } else {
+                        console.error('No video ID found');
+                    }
+                });
+            });
+            
+            // Add click handlers for play buttons
+            document.querySelectorAll('.play-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const container = this.closest('.video-container');
+                    const videoId = container.getAttribute('data-video-id');
+                    
+                    if (videoId) {
+                        openYouTubeVideo(videoId, true);
+                    }
+                });
+            });
+            
+            // Close video overlay
+            closeFullscreenBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                youtubeEmbedContainer.classList.remove('active');
+                document.body.style.overflow = '';
+                
+                // Remove iframe to stop video playback
+                const iframe = youtubeEmbedContainer.querySelector('iframe');
+                if (iframe) {
+                    iframe.remove();
+                }
+            });
+            
+            // Close video when clicking outside
+            youtubeEmbedContainer.addEventListener('click', function(e) {
+                if (e.target === youtubeEmbedContainer) {
+                    youtubeEmbedContainer.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    const iframe = youtubeEmbedContainer.querySelector('iframe');
+                    if (iframe) {
+                        iframe.remove();
+                    }
+                }
+            });
+            
+            // Close video with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && youtubeEmbedContainer.classList.contains('active')) {
+                    youtubeEmbedContainer.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    const iframe = youtubeEmbedContainer.querySelector('iframe');
+                    if (iframe) {
+                        iframe.remove();
+                    }
+                }
+            });
+            
+            // Color Theme Picker
+            const colorPickerBtn = document.getElementById('colorPickerBtn');
+            const colorPalette = document.getElementById('colorPalette');
+            const colorOptions = document.querySelectorAll('.color-option');
+            
+            colorPickerBtn.addEventListener('click', function() {
+                colorPalette.classList.toggle('show');
+            });
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const primaryColor = this.getAttribute('data-color');
+                    const secondaryColor = this.getAttribute('data-secondary');
+                    const accentColor = this.getAttribute('data-accent');
+                    
+                    document.documentElement.style.setProperty('--primary-color', primaryColor);
+                    document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+                    document.documentElement.style.setProperty('--accent-color', accentColor);
+                    
+                    document.documentElement.style.setProperty('--gradient-primary', 
+                        `linear-gradient(135deg, ${primaryColor} 0%, ${accentColor} 100%)`);
+                    document.documentElement.style.setProperty('--gradient-secondary', 
+                        `linear-gradient(135deg, ${secondaryColor} 0%, #FFD166 100%)`);
+                    
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    colorPalette.classList.remove('show');
+                    
+                    localStorage.setItem('themeColor', JSON.stringify({
+                        primary: primaryColor,
+                        secondary: secondaryColor,
+                        accent: accentColor
+                    }));
+                });
+            });
+            
+            const savedTheme = localStorage.getItem('themeColor');
+            if (savedTheme) {
+                try {
+                    const theme = JSON.parse(savedTheme);
+                    colorOptions.forEach(option => {
+                        if (option.getAttribute('data-color') === theme.primary) {
+                            option.click();
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error loading saved theme:', e);
+                }
+            }
+            
+            // Portfolio Filter Functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const videoItems = document.querySelectorAll('.video-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Show/hide video items based on language filter
+                    videoItems.forEach(item => {
+                        const language = item.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || language === filterValue) {
+                            // Show item with animation
+                            item.style.display = 'block';
+                            item.style.animation = 'none';
+                            setTimeout(() => {
+                                item.style.animation = 'fadeIn 0.5s ease forwards';
+                            }, 10);
+                        } else {
+                            // Hide item
+                            item.style.animation = 'none';
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Success Modal
+            const successModal = document.getElementById('successModal');
+            const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+            
+            closeSuccessBtn.addEventListener('click', function() {
+                successModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            successModal.addEventListener('click', function(e) {
+                if (e.target === successModal) {
+                    successModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show success modal
+                successModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Submit form after short delay
+                setTimeout(() => {
+                    contactForm.submit();
+                }, 2000);
+            });
+            
+            // Smooth scrolling with offset for mobile header
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = header.offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        
+                        colorPalette.classList.remove('show');
+                        if (isMobileMenuOpen) {
+                            closeMobileMenu();
+                        }
+                    }
+                });
+            });
+            
+            // Initialize with default theme if not set
+            if (!localStorage.getItem('themeColor')) {
+                colorOptions[0].click();
+            }
+            
+            // Preload video thumbnails
+            function preloadThumbnails() {
+                const videoPreviews = document.querySelectorAll('.video-preview');
+                videoPreviews.forEach(preview => {
+                    const bgImage = preview.style.backgroundImage;
+                    if (bgImage) {
+                        const img = new Image();
+                        img.src = bgImage.replace('url("', '').replace('")', '');
+                    }
+                });
+            }
+            
+            // Load thumbnails after page load
+            window.addEventListener('load', preloadThumbnails);
+        });
+    </script>
+</body>
+</html>
